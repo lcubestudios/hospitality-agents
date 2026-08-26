@@ -1,3 +1,10 @@
+## [1.1.2](https://github.com/lcubestudios/hospitality-agents/compare/v1.1.1...v1.1.2) (2026-08-26)
+
+
+### Bug Fixes
+
+* preserve shot order on regenerate ([8946d74](https://github.com/lcubestudios/hospitality-agents/commit/8946d74aa9d8b29ec1dee0b5df9b9c18c4749319))
+
 ## [1.1.1](https://github.com/lcubestudios/hospitality-agents/compare/v1.1.0...v1.1.1) (2026-08-19)
 
 
