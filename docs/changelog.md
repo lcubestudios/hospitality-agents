@@ -1,3 +1,10 @@
+## [1.1.3](https://github.com/lcubestudios/hospitality-agents/compare/v1.1.2...v1.1.3) (2026-08-26)
+
+
+### Bug Fixes
+
+* cache-bust regenerated image URLs ([c3debc6](https://github.com/lcubestudios/hospitality-agents/commit/c3debc6dde9891aab15c8e982c8f995607b4740e))
+
 ## [1.1.2](https://github.com/lcubestudios/hospitality-agents/compare/v1.1.1...v1.1.2) (2026-08-26)
 
 
