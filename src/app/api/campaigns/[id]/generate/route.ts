@@ -568,7 +568,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     )
 
     // ── STEP 4: Upload successful images to Supabase Storage ──────────────────
-    const assets: Array<{ asset_url: string; shot_label: string }> = []
+    // Written by index (not push) so `images` preserves shot order — Promise.all
+    // settles uploads/inserts in completion order, not shot order.
+    const assetSlots: Array<{ asset_url: string; shot_label: string } | null> = new Array(
+      shots.length,
+    ).fill(null)
 
     await Promise.all(
       generatedBuffers.map(async (buffer, i) => {
@@ -606,8 +610,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           return
         }
 
-        assets.push({ asset_url: assetUrl, shot_label: shot.shot_label })
+        assetSlots[i] = { asset_url: assetUrl, shot_label: shot.shot_label }
       }),
+    )
+
+    const assets = assetSlots.filter(
+      (a): a is { asset_url: string; shot_label: string } => a !== null,
     )
 
     if (assets.length === 0) {
