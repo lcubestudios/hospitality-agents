@@ -570,6 +570,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // ── STEP 4: Upload successful images to Supabase Storage ──────────────────
     // Written by index (not push) so `images` preserves shot order — Promise.all
     // settles uploads/inserts in completion order, not shot order.
+    const uploadTimestamp = Date.now()
     const assetSlots: Array<{ asset_url: string; shot_label: string } | null> = new Array(
       shots.length,
     ).fill(null)
@@ -610,7 +611,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           return
         }
 
-        assetSlots[i] = { asset_url: assetUrl, shot_label: shot.shot_label }
+        // Storage path is fixed per shot and upserted in place, so the URL is
+        // identical across regenerations — cache-bust it here (not in the DB
+        // row) so the frontend's <img src> actually changes and re-fetches.
+        assetSlots[i] = {
+          asset_url: `${assetUrl}?v=${uploadTimestamp}`,
+          shot_label: shot.shot_label,
+        }
       }),
     )
 
